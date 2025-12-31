@@ -1,0 +1,41 @@
+<!-- templates/base.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% if user_name %}Hi {{ user_name }} — {% endif %}Deadline Reminder Bot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <canvas id="particles"></canvas>
+  <div class="page">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">⏰</div>
+        <h1>Deadline Reminder Bot</h1>
+      </div>
+      <nav>
+        {% if session.get('user_id') %}
+          <a href="{{ url_for('index') }}">Home</a>
+          <a href="{{ url_for('add') }}">Add</a>
+          <form class="inline" action="{{ url_for('logout') }}" method="get">
+            <button class="btn ghost" type="submit">Logout</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('login') }}">Login</a>
+          <a href="{{ url_for('signup') }}">Sign up</a>
+        {% endif %}
+      </nav>
+    </header>
+    <main class="container fade-in">
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">
+      <small>Made for students—stay ahead of your deadlines.</small>
+    </footer>
+  </div>
+  <script src="{{ url_for('static', filename='particles.js') }}"></script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

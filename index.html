@@ -1,0 +1,64 @@
+<!-- templates/index.html -->
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h2 class="gradient">Welcome{% if user_name %}, {{ user_name }}{% endif %}</h2>
+  <p>Track, focus, and finish—your deadlines, beautifully organized.</p>
+  <button id="enable-notifs" class="btn pulse">Enable notifications</button>
+</section>
+
+<section>
+  <h3>Upcoming deadlines</h3>
+  {% if upcoming %}
+    <div class="cards">
+      {% for d in upcoming %}
+        <article class="card hover-tilt" data-due="{{ d['due_at'] }}">
+          <div class="card-header">
+            <h4>{{ d['title'] }}</h4>
+            <span class="chip">{{ d['course'] }}</span>
+          </div>
+          <p class="due">Due: <strong>{{ d['due_at'] }}</strong></p>
+          {% if d['notes'] %}
+            <p class="notes">{{ d['notes'] }}</p>
+          {% endif %}
+          <div class="countdown glow" data-due="{{ d['due_at'] }}">
+            <span class="time-left">Calculating…</span>
+          </div>
+          <div class="actions">
+            <form method="post" action="{{ url_for('complete', deadline_id=d['id']) }}">
+              <button class="btn success" type="submit">Complete</button>
+            </form>
+            <form method="post" action="{{ url_for('delete', deadline_id=d['id']) }}">
+              <button class="btn danger" type="submit">Delete</button>
+            </form>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty">
+      <div class="sparkle">✨</div>
+      <p>No upcoming deadlines. Add one to get started.</p>
+      <a class="btn" href="{{ url_for('add') }}">Add deadline</a>
+    </div>
+  {% endif %}
+</section>
+
+<section>
+  <h3>Completed</h3>
+  {% if completed %}
+    <ul class="list">
+      {% for d in completed %}
+        <li class="list-item">
+          <strong>{{ d['title'] }}</strong> — {{ d['course'] }} (was due {{ d['due_at'] }})
+          <form class="inline" method="post" action="{{ url_for('delete', deadline_id=d['id']) }}">
+            <button class="btn danger small" type="submit">Delete</button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">Nothing completed yet.</p>
+  {% endif %}
+</section>
+{% endblock %}
